@@ -1,0 +1,52 @@
+services:
+  hermes:
+    build: .
+    container_name: hermes
+    restart: unless-stopped
+
+    # ── Sicherheit ──────────────────────────────────────────
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+      - FOWNER
+
+    # ── Umgebung ─────────────────────────────────────────────
+    environment:
+      - HERMES_UID=1000
+      - OLLAMA_HOST=http://172.21.64.1:11434
+      - HERMES_GATEWAY_AUTOSTART=1
+
+    # ── Volumes ──────────────────────────────────────────────
+    volumes:
+      - /mnt/e/AICoding/HermesAgent/data:/opt/data
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /mnt/e/AICoding/HermesAgent/start.sh:/start.sh
+      - /mnt/e/AICoding/HermesAgent/workspace:/workspace
+
+    command: ["/bin/bash", "/start.sh"]
+    
+    # ── Ressourcen ───────────────────────────────────────────
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+          cpus: "2.0"
+
+    # ── Extra Hosts ──────────────────────────────────────────
+    extra_hosts:
+      - "ollama-host:172.21.64.1"
+
+    # ── Netzwerk ─────────────────────────────────────────────
+    networks:
+      - hermes-net
+
+networks:
+  hermes-net:
+    driver: bridge
+volumes:
+  hermes-workspace:
+    external: true

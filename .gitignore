@@ -1,0 +1,36 @@
+# ── Laufzeitdaten des Agenten ──────────────────────────
+# data/: Bot-Token (.env), auth.json, Sessions, Memory, Logs, state.db
+data/
+# workspace/: gemeinsamer Ordner Host <-> Agent (Arbeitsdateien)
+workspace/
+
+# ── Secrets & Zugangsdaten ─────────────────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+auth.json
+credentials*.json
+secrets*
+
+# ── Persönliche Dateien & KI-Verläufe ──────────────────
+.aider*
+!.aider.conf.yml
+.claude/settings.local.json
+*.history
+*_history
+*.bak
+*.bak.*
+*.bak-*
+*.corrupt*
+
+# ── Laufzeit, Logs, OS ─────────────────────────────────
+*.log
+*.db
+*.db-*
+.DS_Store
+Thumbs.db
+
